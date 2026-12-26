@@ -1,75 +1,138 @@
+<div align="center">
+
+<img src="docs/logo.svg" width="76" alt="">
+
 # sneaky
 
-Read your Instagram DMs without sending "Seen".
+**Read your Instagram DMs without sending "Seen".**
 
-![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square) ![Self-hosted](https://img.shields.io/badge/self--hosted-Docker-2496ED?style=flat-square)
+A small text-only web app for your phone, on a server you own.<br>A read receipt goes out only when you say so.
 
-<p><img src="docs/sneaky-list.png" width="270" alt="The chat list with incognito on"> <img src="docs/sneaky-chat.png" width="270" alt="A chat read without sending Seen"></p>
+![Docker Compose](https://img.shields.io/badge/Docker_Compose-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Matrix Synapse](https://img.shields.io/badge/Matrix_Synapse-000000?style=flat-square&logo=matrix&logoColor=white)
+![mautrix-instagram](https://img.shields.io/badge/mautrix--instagram-E4405F?style=flat-square&logo=instagram&logoColor=white)
+![Tailscale: private only](https://img.shields.io/badge/Tailscale%3A_private_only-242424?style=flat-square&logo=tailscale&logoColor=white)
+![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)
+
+[What it does](#what-it-does) · [Set it up](#set-it-up) · [Use it from your phone](#use-it-from-your-phone) · [How it works](#how-it-works) · [Warnings](#warnings)
+
+<img src="docs/sneaky-list.png" width="270" alt="The chat list with incognito on"> <img src="docs/sneaky-chat.png" width="270" alt="A chat read without sending Seen">
 
 <sub>Made-up chats. Uses Instagram's unofficial API: read <a href="#warnings">the warnings</a> first.</sub>
 
-```
-Instagram <-> mautrix-instagram bridge <-> Synapse <-> index.html (served by nginx)
-```
+</div>
 
-The bridge only forwards a public `m.read` receipt to Instagram. This app behaves in two ways:
+## What it does
 
-- **Incognito on (default):** no receipt and no typing indicator. A receipt goes out
-  only when you press **Mark as read**.
-- **Incognito off:** a normal DM app. Opening a chat marks it seen.
+Sneaky shows your Instagram DMs in a web app you add to your phone's Home Screen. With incognito on, you can read without the other person seeing it.
 
-In both modes, **replying, reacting, editing or unsending marks the chat as seen**: the
-bridge treats anything you send as having read the chat.
+<table>
+<tr>
+<td width="50%" valign="top">
 
-It also does photos, video and files, replies, reactions, edit, unsend and new chats.
-Not supported: voice recording, calls, stories, message requests and notifications.
+**Incognito, on by default**
 
-The look is text only. Double-tap a message to ❤️ it, or tap once for more reactions.
-On a phone, install Tailscale, open the address and choose *Add to Home Screen*. The app
-stays logged in until you press **log out**.
+No "Seen" and no typing indicator. A receipt goes out only when you press **Mark as read**. Turn incognito off and it behaves like a normal DM app.
 
-**⋯** in a chat pins or mutes it (in this app only) or sets a reminder for tonight or tomorrow.
-Search covers chat names and message text. Unsent text is kept as a draft on that device.
+</td>
+<td width="50%" valign="top">
 
-`watch.py` can alert your phone if Instagram disconnects or a reminder is due. Point
-`NOTIFY_CMD` at a script that takes priority, tags, title, message and URL (without one it
-only prints), and run it from cron:
-`*/5 * * * * NOTIFY_CMD=/path/to/notify.sh /usr/bin/python3 /path/to/sneaky/watch.py`
+**The usual DM things**
 
-Check the incognito rule with `node test.mjs`.
+Photos, video, files, replies, reactions, edit, unsend, new chats, search and drafts.
 
-## Run it
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 
-You need a Linux machine that stays on, with Docker (and Compose), `openssl` and, to use it
-from your phone, [Tailscale](https://tailscale.com).
+**Reminders, pins and mutes**
+
+Open **⋯** in a chat. These apply to this app only and are not sent to Instagram.
+
+</td>
+<td width="50%" valign="top">
+
+**Alerts**
+
+An optional script can alert your phone when Instagram disconnects or a reminder is due.
+
+</td>
+</tr>
+</table>
+
+> **Sending marks the chat as seen.** Replying, reacting, editing or unsending counts as reading it, even with incognito on.
+
+Not supported: voice recording, calls, stories, message requests and message notifications.
+
+## Set it up
+
+You need a Linux machine that stays on, with Docker (and Compose) and `openssl`. To use it from your phone you also need [Tailscale](https://tailscale.com) on both.
+
+**1. Install.** Pick the username you will log in with:
 
 ```sh
 git clone https://github.com/aaravhmodi/sneaky-selfhost && cd sneaky-selfhost
 SNEAKY_USER=yourname sh setup.sh
 ```
 
-The UI is then on port 8096 of that machine's Tailscale address (or `127.0.0.1` without
-Tailscale). It is not exposed anywhere else. Log in with your username and the password in `.env`.
+The script creates `.env` with a random password, configures everything and starts it.
 
-Press **Bridge bot**, send `login instagram`, and paste the cookies it asks for.
+**2. Log in.** Open port 8096 on the machine's Tailscale address (`127.0.0.1:8096` without Tailscale). Use your username and the `PASSWORD` in `.env`.
+
+**3. Connect Instagram.** Press **Bridge bot**, send `login instagram`, and paste the cookies it asks for.
+
+### Day to day
+
+| To | Do this |
+| --- | --- |
+| React | Double-tap a message for ❤️, tap once for more |
+| Let someone know you read it | Press **Mark as read** |
+| Hide the screen fast | Press **hide** |
+| Sign out | Press **log out** (otherwise you stay signed in) |
+
+### Alerts on your phone (optional)
+
+`watch.py` calls a script of yours with priority, tags, title, message and URL. Without `NOTIFY_CMD` it only prints. Run it from cron:
+
+```sh
+*/5 * * * * NOTIFY_CMD=/path/to/notify.sh /usr/bin/python3 /path/to/sneaky-selfhost/watch.py
+```
 
 ## Use it from your phone
 
-Serve it over HTTPS. Plain `http://100.x.y.z` can fail on some networks: with **Limit IP
-Address Tracking** on, an iPhone may send unencrypted requests through Apple's relay, which
-cannot reach a Tailscale address. In the Tailscale admin console turn on MagicDNS and HTTPS
-certificates, then on the host run:
+Serve it over HTTPS. Plain `http://100.x.y.z` can fail on some networks: with **Limit IP Address Tracking** on, an iPhone may send unencrypted requests through Apple's relay, which cannot reach a Tailscale address.
+
+1. In the Tailscale admin console, turn on MagicDNS and HTTPS certificates.
+2. On the server, run:
 
 ```sh
 . ./.env && tailscale serve --bg --https=8446 http://$TAILSCALE_IP:${PORT:-8096}
-tailscale serve status   # shows your https://<machine>.<tailnet>.ts.net:8446 address
+tailscale serve status   # shows https://<machine>.<tailnet>.ts.net:8446
 ```
 
-On the phone, keep Tailscale connected (turn on **VPN On Demand** so it reconnects on
-mobile data), open the `https://` address and add it to the Home Screen.
+3. On the phone, keep Tailscale connected (**VPN On Demand** reconnects it on mobile data), open that address and choose **Add to Home Screen**.
 
-Use `serve`, never `tailscale funnel`: funnel puts your DMs on the public internet. HTTPS
-certificates are listed in public logs, so your machine and tailnet names become visible.
+Use `serve`, never `tailscale funnel`: funnel puts your DMs on the public internet. HTTPS certificates are listed in public logs, so your machine and tailnet names become visible.
+
+## How it works
+
+```mermaid
+flowchart LR
+  IG[Instagram] <--> B[mautrix-instagram<br/>bridge]
+  B <--> S[Synapse<br/>Matrix server]
+  S <--> W[nginx<br/>index.html]
+  W <--> P([Your phone<br/>over Tailscale])
+```
+
+The bridge only forwards a public `m.read` receipt to Instagram, so incognito mode simply does not send one. `node test.mjs` checks that rule.
+
+| Part | File | What it does |
+| --- | --- | --- |
+| Web app | `index.html` | The whole interface, talking to Synapse directly |
+| Services | `compose.yaml` | Synapse, the bridge and nginx |
+| Setup | `setup.sh`, `configure.py` | Generates the passwords and configuration; safe to run again |
+| Alerts | `watch.py` | Disconnection and reminder alerts |
 
 ## Warnings
 
