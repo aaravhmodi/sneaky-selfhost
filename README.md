@@ -2,6 +2,12 @@
 
 Read your Instagram DMs without sending "Seen".
 
+![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square) ![Self-hosted](https://img.shields.io/badge/self--hosted-Docker-2496ED?style=flat-square)
+
+<p><img src="docs/sneaky-list.png" width="270" alt="The chat list with incognito on"> <img src="docs/sneaky-chat.png" width="270" alt="A chat read without sending Seen"></p>
+
+<sub>Made-up chats. Uses Instagram's unofficial API: read <a href="#warnings">the warnings</a> first.</sub>
+
 ```
 Instagram <-> mautrix-instagram bridge <-> Synapse <-> index.html (served by nginx)
 ```
@@ -38,7 +44,7 @@ You need a Linux machine that stays on, with Docker (and Compose), `openssl` and
 from your phone, [Tailscale](https://tailscale.com).
 
 ```sh
-git clone https://github.com/aaravhmodi/sneaky && cd sneaky
+git clone https://github.com/aaravhmodi/sneaky-selfhost && cd sneaky-selfhost
 SNEAKY_USER=yourname sh setup.sh
 ```
 
