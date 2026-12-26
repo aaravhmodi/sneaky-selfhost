@@ -1,0 +1,9 @@
+# Optional: use a Postgres you already run instead of SQLite. See "Data" in the README.
+services:
+  synapse:
+    networks: [default, db]
+  bridge:
+    networks: [default, db]
+
+networks:
+  db: { name: "${POSTGRES_NETWORK:-homelab_default}", external: true }
