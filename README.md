@@ -24,6 +24,12 @@ A small text-only web app for your phone, on a server you own.<br>A read receipt
 
 </div>
 
+## Architecture diagram
+
+[![Architecture diagram of aaravhmodi/sneaky-selfhost](https://gitdiagram.com/aaravhmodi/sneaky-selfhost/diagram.png)](https://gitdiagram.com/aaravhmodi/sneaky-selfhost)
+
+Drawn from the code by [GitDiagram](https://gitdiagram.com/aaravhmodi/sneaky-selfhost). Click the picture to explore it.
+
 ## What it does
 
 Sneaky shows your Instagram DMs in a web app you add to your phone's Home Screen. With incognito on, you can read without the other person seeing it.
