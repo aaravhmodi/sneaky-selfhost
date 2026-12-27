@@ -14,7 +14,7 @@ A small text-only web app for your phone, on a server you own.<br>A read receipt
 ![Tailscale: private only](https://img.shields.io/badge/Tailscale%3A_private_only-242424?style=flat-square&logo=tailscale&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)
 
-[What it does](#what-it-does) · [Set it up](#set-it-up) · [Use it from your phone](#use-it-from-your-phone) · [How it works](#how-it-works) · [Warnings](#warnings)
+[What it does](#what-it-does) · [Run it on your computer](#run-it-on-your-own-computer) · [Server setup](#set-it-up-on-a-server) · [Use it from your phone](#use-it-from-your-phone) · [How it works](#how-it-works) · [Warnings](#warnings)
 
 <img src="docs/demo.webp" width="880" alt="Demo video of sneaky">
 
@@ -69,7 +69,22 @@ An optional script can alert your phone when Instagram disconnects or a reminder
 
 Not supported: voice recording, calls, stories, message requests and message notifications.
 
-## Set it up
+## Run it on your own computer
+
+The easy way: no server, no Tailscale and no commands. It runs only while you want it to.
+
+1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and open it once.
+2. On this page, press **Code → Download ZIP** and unzip it.
+3. Double-click **`start.bat`** (Windows) or **`start.command`** (Mac). The first start takes a few minutes.
+4. Your browser opens at `http://localhost:8096`. Log in as `me` with the password shown in the window.
+5. Press **Bridge bot**, send `login instagram-password`, and reply with your Instagram username, password and verification code.
+6. When you are done, double-click **`stop.bat`** or **`stop.command`**.
+
+Windows may warn about a downloaded file: choose **More info → Run anyway**. On a Mac, right-click the file and choose **Open** the first time.
+
+This works on that computer only, not your phone, and nothing arrives while it is stopped. For phone access, set it up on a server:
+
+## Set it up on a server
 
 You need a Linux machine that stays on, with Docker (and Compose) and `openssl`. To use it from your phone you also need [Tailscale](https://tailscale.com) on both.
 

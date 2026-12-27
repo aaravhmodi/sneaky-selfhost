@@ -5,7 +5,8 @@ cd "$(dirname "$0")"
 umask 077
 if [ ! -f .env ]; then
   # without Tailscale the app is only reachable from this machine
-  ip=$(tailscale ip -4 2>/dev/null | head -n 1) || ip=
+  ip=
+  [ -n "${LOCAL:-}" ] || ip=$(tailscale ip -4 2>/dev/null | head -n 1) || ip=   # LOCAL=1: this computer only
   printf 'TAILSCALE_IP=%s\nPORT=%s\nSNEAKY_USER=%s\nPASSWORD=%s\n' \
     "${ip:-127.0.0.1}" "${PORT:-8096}" "${SNEAKY_USER:-me}" "$(openssl rand -hex 12)" > .env
 fi
