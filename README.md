@@ -16,9 +16,9 @@ A small text-only web app for your phone, on a server you own.<br>A read receipt
 
 [What it does](#what-it-does) · [Set it up](#set-it-up) · [Use it from your phone](#use-it-from-your-phone) · [How it works](#how-it-works) · [Warnings](#warnings)
 
-<a href="docs/demo.mp4"><img src="docs/demo.webp" width="880" alt="Demo video of sneaky"></a>
+<img src="docs/demo.webp" width="880" alt="Demo video of sneaky">
 
-<p><a href="docs/demo.mp4"><b>▶ Watch the 28-second demo</b></a></p>
+<p><a href="docs/demo.mp4?raw=true">Download the 28-second demo as MP4</a></p>
 
 <sub>Made-up chats. Uses Instagram's unofficial API: read <a href="#warnings">the warnings</a> first.</sub>
 
