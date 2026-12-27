@@ -16,7 +16,9 @@ A small text-only web app for your phone, on a server you own.<br>A read receipt
 
 [What it does](#what-it-does) · [Set it up](#set-it-up) · [Use it from your phone](#use-it-from-your-phone) · [How it works](#how-it-works) · [Warnings](#warnings)
 
-<img src="docs/sneaky-list.png" width="270" alt="The chat list with incognito on"> <img src="docs/sneaky-chat.png" width="270" alt="A chat read without sending Seen">
+<a href="docs/demo.mp4"><img src="docs/demo.webp" width="880" alt="Demo video of sneaky"></a>
+
+<p><a href="docs/demo.mp4"><b>▶ Watch the 28-second demo</b></a></p>
 
 <sub>Made-up chats. Uses Instagram's unofficial API: read <a href="#warnings">the warnings</a> first.</sub>
 
@@ -25,6 +27,8 @@ A small text-only web app for your phone, on a server you own.<br>A read receipt
 ## What it does
 
 Sneaky shows your Instagram DMs in a web app you add to your phone's Home Screen. With incognito on, you can read without the other person seeing it.
+
+<p align="center"><img src="docs/sneaky-list.png" width="270" alt="The chat list with incognito on"> <img src="docs/sneaky-chat.png" width="270" alt="A chat read without sending Seen"></p>
 
 <table>
 <tr>
