@@ -24,12 +24,6 @@ A small text-only web app for your phone, on a server you own.<br>A read receipt
 
 </div>
 
-## Architecture diagram
-
-[![Architecture diagram of aaravhmodi/sneaky-selfhost](https://gitdiagram.com/aaravhmodi/sneaky-selfhost/diagram.png)](https://gitdiagram.com/aaravhmodi/sneaky-selfhost)
-
-Drawn from the code by [GitDiagram](https://gitdiagram.com/aaravhmodi/sneaky-selfhost). Click the picture to explore it.
-
 ## What it does
 
 Sneaky shows your Instagram DMs in a web app you add to your phone's Home Screen. With incognito on, you can read without the other person seeing it.
@@ -160,6 +154,69 @@ The bridge only forwards a public `m.read` receipt to Instagram, so incognito mo
 | Services | `compose.yaml` | Synapse, the bridge and nginx |
 | Setup | `setup.sh`, `configure.py` | Generates the passwords and configuration; safe to run again |
 | Alerts | `watch.py` | Disconnection and reminder alerts |
+
+<!-- architecture-diagram -->
+### Architecture diagram
+
+```mermaid
+flowchart TD
+
+subgraph group_web_app["Web app"]
+  node_dm_web_interface["DM web interface<br/>[index.html]"]
+end
+
+subgraph group_messaging_services["Messaging services"]
+  node_synapse_matrix_server[("Synapse Matrix server")]
+  node_mautrix_instagram_bridge{{"mautrix-instagram bridge"}}
+end
+
+subgraph group_setup_and_operations["Setup and operations"]
+  node_config_patcher["Config patcher<br/>[configure.py]"]
+  node_setup_script["Setup script<br/>[setup.sh]"]
+  node_start_script["Start script<br/>[start.ps1]"]
+  node_stop_script["Stop script<br/>[stop.bat]"]
+end
+
+subgraph group_alerts["Alerts"]
+  node_disconnection_and_reminder_watcher["Disconnection and reminder watcher<br/>[watch.py]"]
+end
+
+node_phone_browser(("Phone browser"))
+node_instagram{{"Instagram"}}
+node_push_notification_service{{"Push notification service"}}
+
+node_phone_browser -->|"opens web app"| node_dm_web_interface
+node_dm_web_interface -->|"reads and sends DMs"| node_synapse_matrix_server
+node_synapse_matrix_server -->|"relays messages"| node_mautrix_instagram_bridge
+node_mautrix_instagram_bridge -->|"syncs Instagram DMs"| node_instagram
+node_instagram -->|"delivers incoming messages"| node_mautrix_instagram_bridge
+node_start_script -->|"runs configuration"| node_config_patcher
+node_start_script -->|"runs setup"| node_setup_script
+node_start_script -->|"stops services"| node_stop_script
+node_setup_script -->|"invokes config patcher"| node_config_patcher
+node_disconnection_and_reminder_watcher -->|"checks connection and reminders"| node_synapse_matrix_server
+node_disconnection_and_reminder_watcher -->|"pushes alerts"| node_push_notification_service
+
+click node_dm_web_interface "https://github.com/aaravhmodi/sneaky-selfhost/blob/main/index.html"
+click node_config_patcher "https://github.com/aaravhmodi/sneaky-selfhost/blob/main/configure.py"
+click node_setup_script "https://github.com/aaravhmodi/sneaky-selfhost/blob/main/setup.sh"
+click node_start_script "https://github.com/aaravhmodi/sneaky-selfhost/blob/main/start.ps1"
+click node_stop_script "https://github.com/aaravhmodi/sneaky-selfhost/blob/main/stop.bat"
+click node_disconnection_and_reminder_watcher "https://github.com/aaravhmodi/sneaky-selfhost/blob/main/watch.py"
+
+classDef toneNeutral fill:#f8fafc,stroke:#334155,stroke-width:1.5px,color:#0f172a
+classDef toneBlue fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
+classDef toneAmber fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
+classDef toneMint fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
+classDef toneRose fill:#ffe4e6,stroke:#e11d48,stroke-width:1.5px,color:#881337
+classDef toneIndigo fill:#e0e7ff,stroke:#4f46e5,stroke-width:1.5px,color:#312e81
+classDef toneTeal fill:#ccfbf1,stroke:#0f766e,stroke-width:1.5px,color:#134e4a
+class node_dm_web_interface,node_phone_browser toneBlue
+class node_synapse_matrix_server,node_mautrix_instagram_bridge toneAmber
+class node_config_patcher,node_setup_script,node_start_script,node_stop_script toneMint
+class node_disconnection_and_reminder_watcher toneRose
+class node_instagram,node_push_notification_service toneIndigo
+```
 
 ## Warnings
 
