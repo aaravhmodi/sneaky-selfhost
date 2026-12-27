@@ -84,7 +84,9 @@ The script creates `.env` with a random password, configures everything and star
 
 **2. Log in.** Open port 8096 on the machine's Tailscale address (`127.0.0.1:8096` without Tailscale). Use your username and the `PASSWORD` in `.env`.
 
-**3. Connect Instagram.** Press **Bridge bot**, send `login instagram`, and paste the cookies it asks for.
+**3. Connect Instagram.** Press **Bridge bot**, send `login instagram-password`, and reply with your Instagram username, password and any verification code it asks for. They go to your own server, which uses them to sign in to Instagram.
+
+If that fails, send `login instagram` to sign in with browser cookies instead; the bot explains how.
 
 ### Day to day
 
